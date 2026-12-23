@@ -1,0 +1,6 @@
+{
+  "name": "TripMate AI",
+  "description": "Intelligent multi-agent travel planning platform with live currency conversion, multilingual itineraries, flights, hotels, trains, buses, interactive maps, and budget tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

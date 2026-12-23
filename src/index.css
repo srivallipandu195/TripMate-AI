@@ -1,0 +1,450 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle travel hero & scroll animations (compositor-only transform & opacity) */
+@keyframes tripmateFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tripmateLogoReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroBreath {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes atmosphereGlow {
+  0%, 100% {
+    opacity: 0.34;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: translate3d(-1.5%, 1%, 0) scale(1.06);
+  }
+}
+
+@keyframes lakeShimmer {
+  0%, 100% {
+    opacity: 0.16;
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate3d(2%, 0, 0);
+  }
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-28vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(118vw, 0, 0);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translate3d(118vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-32vw, 0, 0);
+  }
+}
+
+@keyframes planeCruise {
+  0% {
+    transform: translate3d(-18vw, 28px, 0) rotate(-6.5deg) scale(0.92);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.92;
+  }
+  42% {
+    transform: translate3d(42vw, -10px, 0) rotate(-2.5deg) scale(1);
+    opacity: 0.96;
+  }
+  75% {
+    transform: translate3d(82vw, -22px, 0) rotate(-1deg) scale(0.96);
+    opacity: 0.88;
+  }
+  94% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(118vw, -28px, 0) rotate(-0.5deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-hero-breath {
+  animation: heroBreath 36s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-atmosphere-glow {
+  animation: atmosphereGlow 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-atmosphere-glow-slow {
+  animation: atmosphereGlow 18s ease-in-out -6s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-lake-shimmer {
+  animation: lakeShimmer 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-fade-up {
+  animation: tripmateFadeInUp 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-fade-up-delay {
+  animation: tripmateFadeInUp 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: tripmateFadeInUp 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: tripmateFadeInUp 0.86s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+}
+
+.animate-logo-reveal {
+  animation: tripmateLogoReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cloud-1 {
+  animation: cloudDriftSlow 74s linear -12s infinite;
+  will-change: transform;
+}
+
+.animate-cloud-2 {
+  animation: cloudDriftSlow 96s linear -48s infinite;
+  will-change: transform;
+}
+
+.animate-cloud-3 {
+  animation: cloudDriftReverse 88s linear -26s infinite;
+  will-change: transform;
+}
+
+.animate-cloud-4 {
+  animation: cloudDriftSlow 112s linear -68s infinite;
+  will-change: transform;
+}
+
+.animate-plane-cruise {
+  animation: planeCruise 28s cubic-bezier(0.35, 0, 0.65, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.typing-caret {
+  animation: blinkCaret 1s step-end infinite;
+}
+
+/* Elegant hero button hover sheen */
+.hero-btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.hero-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero-btn-primary:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 12px 28px -8px rgba(13, 148, 136, 0.55);
+}
+
+.hero-btn-primary:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+.hero-btn-primary:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-btn-secondary {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.hero-btn-secondary:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(94, 234, 212, 0.55);
+  box-shadow: 0 10px 24px -10px rgba(11, 31, 58, 0.65);
+}
+
+.hero-btn-secondary:active {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Scroll reveal transition for homepage sections */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes heroBgReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}
+
+@keyframes logoGlowReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+    filter: drop-shadow(0 0 0 rgba(20, 184, 166, 0));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: drop-shadow(0 0 10px rgba(94, 234, 212, 0.35));
+  }
+}
+
+@keyframes searchPanelSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes chatbotFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 10px 26px -6px rgba(11, 31, 58, 0.45), 0 0 0 0 rgba(20, 184, 166, 0.25);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+    box-shadow: 0 16px 32px -6px rgba(11, 31, 58, 0.48), 0 0 18px 0 rgba(94, 234, 212, 0.22);
+  }
+}
+
+.animate-hero-bg-reveal {
+  animation: heroBgReveal 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-logo-glow {
+  animation: logoGlowReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-search-panel {
+  animation: searchPanelSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+}
+
+.animate-chatbot-float {
+  animation: chatbotFloat 4.2s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+
+.animate-chatbot-float:hover {
+  animation-play-state: paused;
+  transform: translate3d(0, -3px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-breath,
+  .animate-hero-bg-reveal,
+  .animate-atmosphere-glow,
+  .animate-atmosphere-glow-slow,
+  .animate-lake-shimmer,
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-fade-up-delay-2,
+  .animate-fade-up-delay-3,
+  .animate-logo-reveal,
+  .animate-logo-glow,
+  .animate-search-panel,
+  .animate-chatbot-float,
+  .animate-cloud-1,
+  .animate-cloud-2,
+  .animate-cloud-3,
+  .animate-cloud-4,
+  .animate-plane-cruise,
+  .typing-caret {
+    animation: none !important;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-primary::after,
+  .hero-btn-secondary,
+  .scroll-reveal {
+    transition: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Dark navy glass card subtle turquoise glow */
+.navy-glass-card {
+  background: rgba(0, 43, 80, 0.52);
+  border: 1px solid rgba(0, 214, 201, 0.2);
+  box-shadow: 0 12px 32px -16px rgba(0, 11, 28, 0.75);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.32s ease,
+    background-color 0.3s ease;
+}
+
+.navy-glass-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(0, 214, 201, 0.62);
+  background: rgba(0, 43, 80, 0.72);
+  box-shadow: 0 18px 36px -14px rgba(0, 11, 28, 0.85),
+    0 0 22px -6px rgba(0, 214, 201, 0.32);
+}
+
+.hero-btn-turquoise {
+  position: relative;
+  overflow: hidden;
+  background-color: #00d6c9;
+  color: #001b3d;
+  box-shadow: 0 0 24px -4px rgba(0, 214, 201, 0.45);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.hero-btn-turquoise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero-btn-turquoise:hover {
+  background-color: #1be8dc;
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 0 32px -2px rgba(0, 214, 201, 0.68),
+    0 12px 26px -10px rgba(0, 214, 201, 0.55);
+}
+
+.hero-btn-turquoise:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+.hero-btn-turquoise:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navy-glass-card,
+  .hero-btn-turquoise,
+  .hero-btn-turquoise::after {
+    transition: none !important;
+  }
+}
+
+/* Keep Leaflet controls neatly layered below modals and sticky nav */
+.leaflet-container {
+  font-family: var(--font-body);
+  z-index: 1;
+}

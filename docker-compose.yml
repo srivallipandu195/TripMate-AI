@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tripmate
+      POSTGRES_PASSWORD: change-me-local
+      POSTGRES_DB: tripmate_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      SQL_HOST: postgres
+      SQL_USER: tripmate
+      SQL_PASSWORD: change-me-local
+      SQL_DB_NAME: tripmate_db
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
